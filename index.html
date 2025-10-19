@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pay Ro | Cyber Neon</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .header h1 .pay {
+            color: #00d9ff;
+        }
+
+        .header h1 .ro {
+            color: #bf00ff;
+        }
+
+        .header p {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .payment-card {
+            background: linear-gradient(145deg, #1a0a2e 0%, #0f051d 100%);
+            border-radius: 25px;
+            padding: 35px 25px;
+            box-shadow: 
+                0 0 50px rgba(0, 217, 255, 0.3),
+                0 0 100px rgba(191, 0, 255, 0.2),
+                inset 0 0 50px rgba(0, 217, 255, 0.05);
+            border: 2px solid;
+            border-image: linear-gradient(145deg, #00d9ff, #bf00ff) 1;
+        }
+
+        /* Profile Picture Section */
+        .profile-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-pic-container {
+            width: 150px;
+            height: 150px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .profile-pic {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid #00d9ff;
+            box-shadow: 
+                0 0 30px rgba(0, 217, 255, 0.4),
+                0 0 50px rgba(191, 0, 255, 0.3);
+            animation: profileGlow 3s ease-in-out infinite;
+            object-fit: cover;
+        }
+
+        @keyframes profileGlow {
+            0%, 100% {
+                box-shadow: 
+                    0 0 30px rgba(0, 217, 255, 0.4),
+                    0 0 50px rgba(191, 0, 255, 0.3);
+            }
+            50% {
+                box-shadow: 
+                    0 0 40px rgba(0, 217, 255, 0.6),
+                    0 0 60px rgba(191, 0, 255, 0.5);
+            }
+        }
+
+        .profile-info {
+            text-align: center;
+        }
+
+        .profile-username {
+            font-size: 24px;
+            font-weight: 700;
+            color: #00d9ff;
+            margin-bottom: 5px;
+        }
+
+        .profile-role {
+            display: inline-block;
+            background: linear-gradient(145deg, #00d9ff, #0099ff);
+            color: #000;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .profile-exp {
+            font-size: 13px;
+            color: #888;
+        }
+
+        .card-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .card-title h2 {
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .card-title h2 .pay-text {
+            color: #00d9ff;
+        }
+
+        .card-title h2 .ro-text {
+            color: #bf00ff;
+        }
+
+        .card-subtitle {
+            text-align: center;
+            color: #aaa;
+            font-size: 16px;
+            margin-bottom: 35px;
+        }
+
+        .section-title {
+            color: #00d9ff;
+            font-size: 13px;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .payment-method {
+            background: rgba(20, 10, 35, 0.6);
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .payment-method:hover {
+            border-color: rgba(0, 217, 255, 0.5);
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .method-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .method-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .method-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(145deg, #00d9ff, #0099ff);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .method-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #00d9ff;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: #4ade80;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #4ade80;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .account-number {
+            font-family: 'Courier New', monospace;
+            font-size: 22px;
+            letter-spacing: 2px;
+            color: #fff;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .account-name {
+            font-size: 13px;
+            color: #888;
+        }
+
+        .copy-btn {
+            background: linear-gradient(145deg, #00d9ff, #0099ff);
+            color: #000;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 217, 255, 0.4);
+        }
+
+        .copy-btn:active {
+            transform: translateY(0);
+        }
+
+        .qris-section {
+            background: rgba(20, 10, 35, 0.6);
+            border: 1px solid rgba(191, 0, 255, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .qris-section:hover {
+            border-color: rgba(191, 0, 255, 0.5);
+            box-shadow: 0 0 20px rgba(191, 0, 255, 0.2);
+        }
+
+        .qris-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .qris-info h3 {
+            font-size: 20px;
+            color: #bf00ff;
+            margin-bottom: 5px;
+        }
+
+        .qris-info p {
+            font-size: 13px;
+            color: #888;
+        }
+
+        .expand-icon {
+            font-size: 24px;
+            color: #bf00ff;
+        }
+
+        .contact-section {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0, 217, 255, 0.05);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .contact-section p {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .contact-number {
+            color: #00d9ff;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #666;
+            font-size: 12px;
+        }
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(145deg, #00d9ff, #0099ff);
+            color: #000;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-weight: 600;
+            box-shadow: 0 5px 20px rgba(0, 217, 255, 0.5);
+            animation: slideIn 0.3s ease;
+            display: none;
+            z-index: 1000;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card-title h2 {
+                font-size: 36px;
+            }
+            
+            .account-number {
+                font-size: 18px;
+            }
+
+            .profile-pic-container {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="toast" id="toast">Nomor berhasil disalin!</div>
+    
+    <div class="container">
+        <div class="header">
+            <h1><span class="pay"></span> <span class="ro"></span></h1>
+            <p></p>
+        </div>
+
+        <div class="payment-card">
+            <!-- Profile Section -->
+            <div class="profile-section">
+                <div class="profile-pic-container">
+                    <svg class="profile-pic" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#0a0a0a;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#1a0a2e;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#0f051d;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="neonBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#00d9ff;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#0099ff;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="neonPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#bf00ff;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#8000ff;stop-opacity:1" />
+                            </linearGradient>
+                            <filter id="glow">
+                                <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+                                <feMerge>
+                                    <feMergeNode in="coloredBlur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        <rect width="400" height="400" fill="url(#bgGradient)"/>
+                        <g opacity="0.1">
+                            <line x1="0" y1="100" x2="400" y2="100" stroke="#00d9ff" stroke-width="0.5"/>
+                            <line x1="0" y1="200" x2="400" y2="200" stroke="#00d9ff" stroke-width="0.5"/>
+                            <line x1="0" y1="300" x2="400" y2="300" stroke="#00d9ff" stroke-width="0.5"/>
+                            <line x1="100" y1="0" x2="100" y2="400" stroke="#bf00ff" stroke-width="0.5"/>
+                            <line x1="200" y1="0" x2="200" y2="400" stroke="#bf00ff" stroke-width="0.5"/>
+                            <line x1="300" y1="0" x2="300" y2="400" stroke="#bf00ff" stroke-width="0.5"/>
+                        </g>
+                        <circle cx="200" cy="200" r="120" fill="none" stroke="url(#neonBlue)" stroke-width="3" filter="url(#glow)"/>
+                        <circle cx="200" cy="200" r="117" fill="#1a0a2e" opacity="0.9"/>
+                        <polygon points="200,100 240,160 160,160" fill="url(#neonBlue)" opacity="0.8" filter="url(#glow)"/>
+                        <polygon points="200,300 160,240 240,240" fill="url(#neonPurple)" opacity="0.8" filter="url(#glow)"/>
+                        <polygon points="200,170 230,185 230,215 200,230 170,215 170,185" fill="none" stroke="url(#neonBlue)" stroke-width="3" filter="url(#glow)"/>
+                        <circle cx="200" cy="200" r="25" fill="#0a0a0a" stroke="url(#neonPurple)" stroke-width="3" filter="url(#glow)"/>
+                        <line x1="200" y1="120" x2="200" y2="145" stroke="url(#neonBlue)" stroke-width="2" filter="url(#glow)"/>
+                        <line x1="200" y1="255" x2="200" y2="280" stroke="url(#neonPurple)" stroke-width="2" filter="url(#glow)"/>
+                        <line x1="145" y1="200" x2="170" y2="200" stroke="url(#neonBlue)" stroke-width="2" filter="url(#glow)"/>
+                        <line x1="230" y1="200" x2="255" y2="200" stroke="url(#neonPurple)" stroke-width="2" filter="url(#glow)"/>
+                        <circle cx="140" cy="140" r="3" fill="#00d9ff" filter="url(#glow)"/>
+                        <circle cx="260" cy="140" r="3" fill="#bf00ff" filter="url(#glow)"/>
+                        <circle cx="140" cy="260" r="3" fill="#bf00ff" filter="url(#glow)"/>
+                        <circle cx="260" cy="260" r="3" fill="#00d9ff" filter="url(#glow)"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="card-title">
+                <h2><span class="pay-text">PAY</span> <span class="ro-text">RO</span></h2>
+            </div>
+
+            <div class="section-title">Metode Pembayaran</div>
+
+            <!-- DANA -->
+            <div class="payment-method">
+                <div class="method-header">
+                    <div class="method-info">
+                        <div class="method-icon">💳</div>
+                        <div>
+                            <div class="method-name">DANA</div>
+                            <div class="status">
+                                <span class="status-dot"></span>
+                                <span>Aktif</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="copy-btn" onclick="copyNumber('083183517744')">Salin</button>
+                </div>
+                <div class="account-number">083183517744</div>
+                <div class="account-name">A/N : Yuniarti</div>
+            </div>
+
+            <!-- GoPay -->
+            <div class="payment-method">
+                <div class="method-header">
+                    <div class="method-info">
+                        <div class="method-icon" style="background: linear-gradient(145deg, #00d9ff, #00aa66);">💰</div>
+                        <div>
+                            <div class="method-name">GoPay</div>
+                            <div class="status">
+                                <span class="status-dot"></span>
+                                <span>Aktif</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="copy-btn" onclick="copyNumber('081388881934')">Salin</button>
+                </div>
+                <div class="account-number">081388881934</div>
+                <div class="account-name">A/N : Ro</div>
+            </div>
+
+            <!-- QRIS -->
+            <div class="qris-section">
+                <div class="qris-header">
+                    <div class="qris-info">
+                        <h3>🔲 QRIS BELUM TERSEDIA</h3>
+                        <p>Qris All Payment minta aja</p>
+                    </div>
+                    <div class="expand-icon">▼</div>
+                </div>
+            </div>
+
+            <!-- Contact -->
+            <div class="contact-section">
+                <p>Hubungi admin untuk QRIS:</p>
+                <a href="https://wa.me/6283143705332" class="contact-number">+62 831-8351-7744</a>
+            </div>
+
+            <div class="footer">
+                © 2025 Pay Ro • Cyber Neon Edition
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function copyNumber(number) {
+            navigator.clipboard.writeText(number).then(() => {
+                showToast();
+            }).catch(err => {
+                const textArea = document.createElement('textarea');
+                textArea.value = number;
+                textArea.style.position = 'fixed';
+                textArea.style.opacity = '0';
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast();
+                } catch (err) {
+                    alert('Nomor: ' + number);
+                }
+                document.body.removeChild(textArea);
+            });
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
